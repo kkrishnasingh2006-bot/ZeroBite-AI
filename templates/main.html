@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ZeroBite AI | Every Bite Matters</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="brand">
+     <img src="{{ url_for('static', filename='images/zerobite.png') }}"
+     alt="ZeroBite AI" width="100">
+
+        <div>
+            <h2>ZeroBite AI</h2>
+            <span>Every Bite Matters</span>
+        </div>
+    </div>
+    <nav>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/inventory">Inventory</a></li>
+        <li><a href="/#about">About</a></li>
+    </ul>
+</nav>
+
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">
+            AI Powered Food Management
+        </span>
+
+        <h1>
+            Save Food.<br>
+            Save the Future.
+        </h1>
+
+        <p>
+            Reduce food waste, manage inventory and
+            predict food demand with Artificial Intelligence.
+            Together, let's build a smarter and sustainable future.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/dashboard" class="primary-btn">
+                Get Started →
+            </a>
+
+            <a href="#how-it-works" class="secondary-btn">
+                Learn More
+            </a>
+
+        </div>
+
+        <p class="tagline">Every Bite Matters.</p>
+
+    </div>
+
+    <div class="hero-image">
+
+    <img src="{{ url_for('static', filename='images/food-safety.png') }}"
+     alt="Food Safety">
+
+    </div>
+
+</section>
+
+
+<!-- ================= MISSION STRIP ================= -->
+
+<section class="mission-strip">
+
+    <div>
+        <span>🌱</span>
+        <h3>Reduce Waste</h3>
+    </div>
+
+    <div>
+        <span>🤖</span>
+        <h3>AI Powered</h3>
+    </div>
+
+    <div>
+        <span>🌍</span>
+        <h3>Protect Earth</h3>
+    </div>
+
+    <div>
+        <span>💚</span>
+        <h3>Save Resources</h3>
+    </div>
+
+</section>
+
+
+<!-- ================= FOOD WASTE AWARENESS ================= -->
+<!-- ================= FOOD WASTE AWARENESS ================= -->
+
+<section class="awareness">
+
+    <h2 class="section-title">Why Food Waste Matters</h2>
+
+    <p class="section-subtitle">
+        Small actions today can create a sustainable tomorrow.
+    </p>
+
+    <div class="awareness-container">
+
+        <!-- Left Side Content -->
+
+        <div class="awareness-text">
+
+            <span class="awareness-badge">
+                The Global Challenge
+            </span>
+
+            <h2>Food Is Valuable. Don't Waste It.</h2>
+
+            <p>
+                Food waste affects our environment, economy
+                and natural resources. Unnecessary food waste
+                also contributes to greenhouse gas emissions.
+            </p>
+
+            <p>
+                ZeroBite AI aims to solve this problem through
+                intelligent inventory management, expiry
+                tracking and demand forecasting.
+            </p>
+
+            <ul class="awareness-benefits">
+                <li>✓ Reduce unnecessary food waste</li>
+                <li>✓ Prevent financial losses</li>
+                <li>✓ Conserve water and energy</li>
+                <li>✓ Support sustainable food management</li>
+            </ul>
+
+        </div>
+
+        <!-- Right Side Image -->
+
+       <div class="awareness-image">
+    <img src="{{ url_for('static', filename='images/food-waste.png') }}"
+         alt="Save Food Save Planet">
+</div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- ================= SMART FEATURES ================= -->
+
+<section class="features" id="features">
+
+    <h2 class="section-title">Our Smart Features</h2>
+
+    <p class="section-subtitle">
+        Intelligent solutions for responsible food management.
+    </p>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+
+            <span class="feature-icon">📦</span>
+
+            <h3>Smart Inventory</h3>
+
+            <p>
+                Organize, manage and monitor available
+                food stock in one place.
+            </p>
+
+            <a href="/dashboard">Explore Dashboard →</a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <span class="feature-icon">🔔</span>
+
+            <h3>Expiry Alerts</h3>
+
+            <p>
+                Identify food items approaching their
+                expiry dates and prioritize stock rotation.
+            </p>
+
+            <a href="/dashboard">Explore Dashboard →</a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <span class="feature-icon">🤖</span>
+
+            <h3>AI Prediction</h3>
+
+            <p>
+                Forecast future food demand using
+                historical data and machine learning.
+            </p>
+
+            <a href="#technology">Learn More →</a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <span class="feature-icon">📊</span>
+
+            <h3>Waste Analytics</h3>
+
+            <p>
+                Understand food waste patterns through
+                visual reports and statistics.
+            </p>
+
+            <a href="/dashboard">Explore Dashboard →</a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <span class="feature-icon">💡</span>
+
+            <h3>Smart Recommendations</h3>
+
+            <p>
+                Make informed decisions about food
+                purchasing and inventory management.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <span class="feature-icon">🌿</span>
+
+            <h3>Sustainable Management</h3>
+
+            <p>
+                Encourage responsible consumption
+                and reduce unnecessary resource usage.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="how-it-works" id="how-it-works">
+
+    <h2 class="section-title">How ZeroBite AI Works</h2>
+
+    <p class="section-subtitle">
+        Four simple steps towards a zero-waste future.
+    </p>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+
+            <div class="step-number">01</div>
+            <div class="step-icon">📦</div>
+
+            <h3>Add Food</h3>
+
+            <p>
+                Enter food name, quantity, category
+                and expiry date into the system.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-number">02</div>
+            <div class="step-icon">📋</div>
+
+            <h3>Track Inventory</h3>
+
+            <p>
+                Monitor food stock and identify
+                upcoming expiry dates.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-number">03</div>
+            <div class="step-icon">🤖</div>
+
+            <h3>Predict Demand</h3>
+
+            <p>
+                Analyze historical consumption data
+                using machine learning.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-number">04</div>
+            <div class="step-icon">🌱</div>
+
+            <h3>Reduce Waste</h3>
+
+            <p>
+                Make better food management decisions
+                and prevent unnecessary waste.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= AI TECHNOLOGY ================= -->
+
+<section class="technology" id="technology">
+
+    <h2 class="section-title">
+        Powered by Artificial Intelligence
+    </h2>
+
+    <p class="section-subtitle">
+        Combining technology and sustainability.
+    </p>
+
+    <div class="split-container">
+
+        <div class="section-content">
+
+            <span class="tag">Intelligent Technology</span>
+
+            <h3>Smarter Decisions with Machine Learning</h3>
+
+            <p>
+                ZeroBite AI is designed to analyze historical
+                food consumption patterns and forecast
+                future demand.
+            </p>
+
+            <p>
+                Demand forecasting can help businesses
+                avoid overstocking and improve
+                food purchasing decisions.
+            </p>
+
+            <ul class="check-list">
+                <li>✓ Historical data analysis</li>
+                <li>✓ Food demand forecasting</li>
+                <li>✓ Inventory optimization</li>
+                <li>✓ Data-driven recommendations</li>
+            </ul>
+
+            <a href="/dashboard" class="primary-btn">
+                Explore Dashboard →
+            </a>
+
+        </div>
+
+        <div class="technology-visual">
+
+            <div class="ai-symbol">🤖</div>
+
+            <h3>Artificial Intelligence</h3>
+
+            <div class="ai-flow">
+                <div>📊 Historical Data</div>
+                <span>↓</span>
+                <div>⚙ Machine Learning</div>
+                <span>↓</span>
+                <div>📈 Demand Forecast</div>
+                <span>↓</span>
+                <div>🌱 Waste Reduction</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TARGET USERS ================= -->
+
+<section class="users-section">
+
+    <h2 class="section-title">Who Can Use ZeroBite AI?</h2>
+
+    <p class="section-subtitle">
+        Smart food management solutions for everyone.
+    </p>
+
+    <div class="users-container">
+
+        <div class="user-card">
+
+            <span>🍽️</span>
+            <h3>Restaurants</h3>
+
+            <p>
+                Manage ingredients, forecast customer
+                demand and reduce kitchen waste.
+            </p>
+
+        </div>
+
+        <div class="user-card">
+
+            <span>🏨</span>
+            <h3>Hotels</h3>
+
+            <p>
+                Improve buffet planning and
+                manage large food inventories.
+            </p>
+
+        </div>
+
+        <div class="user-card">
+
+            <span>🛒</span>
+            <h3>Supermarkets</h3>
+
+            <p>
+                Track product expiry dates and
+                improve stock management.
+            </p>
+
+        </div>
+
+        <div class="user-card">
+
+            <span>🏠</span>
+            <h3>Households</h3>
+
+            <p>
+                Organize groceries and encourage
+                responsible food consumption.
+            </p>
+
+        </div>
+
+        <div class="user-card">
+
+            <span>🏫</span>
+            <h3>Institutions</h3>
+
+            <p>
+                Improve meal planning in
+                schools, colleges and canteens.
+            </p>
+
+        </div>
+
+        <div class="user-card">
+
+            <span>🏭</span>
+            <h3>Food Businesses</h3>
+
+            <p>
+                Improve production planning and
+                reduce excess inventory.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ENVIRONMENTAL BENEFITS ================= -->
+
+<section class="benefits">
+
+    <h2 class="section-title">
+        Creating a Positive Impact
+    </h2>
+
+    <p class="section-subtitle">
+        Better food management. Better future.
+    </p>
+
+    <div class="benefits-container">
+
+        <div class="benefit-card">
+            <span>🌍</span>
+            <h3>Protect the Planet</h3>
+            <p>Help reduce the environmental impact of food waste.</p>
+        </div>
+
+        <div class="benefit-card">
+            <span>💧</span>
+            <h3>Save Water</h3>
+            <p>Reduce the waste of resources used in food production.</p>
+        </div>
+
+        <div class="benefit-card">
+            <span>💰</span>
+            <h3>Save Money</h3>
+            <p>Prevent unnecessary purchasing and inventory losses.</p>
+        </div>
+
+        <div class="benefit-card">
+            <span>🌱</span>
+            <h3>Support Sustainability</h3>
+            <p>Promote responsible consumption and resource management.</p>
+        </div>
+
+    </div>
+</section>
+<!-- ================= ABOUT ================= -->
+<section class="about-section" id="about">
+
+    <h2 class="section-title">About ZeroBite AI</h2>
+
+    <p class="section-subtitle">
+        Technology with a purpose.
+    </p>
+
+    <div class="split-container">
+
+      
+        <div class="about-image">
+    <img src="{{ url_for('static', filename='images/about-zerobite.png') }}"
+         alt="ZeroBite AI Smart Food Management">
+</div>
+
+        <div class="section-content">
+
+            <h3>Every Bite Matters</h3>
+
+            <p>
+                ZeroBite AI is an innovative food waste
+                management project that combines
+                Artificial Intelligence, machine learning
+                and web technologies.
+            </p>
+
+            <p>
+                Our objective is to help individuals and
+                businesses make informed food management
+                decisions while promoting sustainability.
+            </p>
+
+            <div class="about-card">
+
+                <h3>🎯 Our Mission</h3>
+
+                <p>
+                    Reduce unnecessary food waste
+                    through intelligent technology.
+                </p>
+
+            </div>
+
+            <div class="about-card">
+
+                <h3>👁 Our Vision</h3>
+
+                <p>
+                    Build a future where food resources
+                    are valued and managed responsibly.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact-section" id="contact">
+
+    <h2 class="section-title">Get in Touch</h2>
+
+    <p class="section-subtitle">
+        Have a suggestion or feedback? We'd love to hear it.
+    </p>
+
+    <form class="contact-form"
+          onsubmit="previewFeedback(event)">
+
+        <label for="name">Full Name</label>
+
+        <input type="text"
+               id="name"
+               name="name"
+               placeholder="Enter your name"
+               required>
+
+        <label for="email">Email Address</label>
+
+        <input type="email"
+               id="email"
+               name="email"
+               placeholder="Enter your email"
+               required>
+
+        <label for="message">Your Message</label>
+
+        <textarea id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Write your feedback"
+                  required></textarea>
+
+        <button type="submit" class="primary-btn">
+            Submit Feedback
+        </button>
+
+        <p id="feedback-status" role="status"></p>
+
+    </form>
+
+</section>
+
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta">
+
+    <h2>Ready to Make Every Bite Count?</h2>
+
+    <p>
+        Start your journey towards smarter
+        and sustainable food management.
+    </p>
+
+    <a href="/dashboard" class="cta-btn">
+        Get Started Today →
+    </a>
+
+</section>
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-column">
+            <h2>ZeroBite AI</h2>
+            <p>Every Bite Matters.</p>
+            <p>
+                Reducing food waste through
+                Artificial Intelligence.
+            </p>
+        </div>
+        <div class="footer-column">
+                        <h3>Quick Links</h3>
+                   <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+</div>
+<div class="footer-column">
+<h3>Our Solutions</h3>
+<p>Smart Inventory</p>
+            <p>Expiry Tracking</p>
+            <p>AI Prediction</p>
+            <p>Waste Analytics</p>
+</div>
+<div class="footer-column">
+ <h3>Our Commitment</h3>
+<p>🌱 Sustainability</p>
+<p>🌍 Environmental Protection</p>
+            <p>🤖 Intelligent Technology</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+            © 2026 ZeroBite AI. All Rights Reserved.
+        </p>
+ <p>Designed for a Sustainable Future 💚</p>
+    </div>
+</footer>
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+ function previewFeedback(event) {
+event.preventDefault();
+document.getElementById("feedback-status").textContent =
+            "Feedback preview complete. Server submission is not connected yet.";
+    }
+</script>
+</body>
+</html>

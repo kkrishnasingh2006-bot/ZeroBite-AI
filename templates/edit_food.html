@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Food | ZeroBite AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 ZeroBite AI</h2>
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/inventory">Inventory</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="inventory-section">
+
+    <h1>Edit Food Details</h1>
+    <p>Update your existing food inventory.</p>
+
+    <form method="POST"
+          action="{{ url_for('edit_food', id=food.id) }}"
+          class="inventory-form">
+
+        <h2>Update Food Item</h2>
+
+        <label>Food Name</label>
+        <input type="text" name="name"
+               value="{{ food.name }}" required>
+
+        <label>Category</label>
+        <select name="category" required>
+
+            {% for category in ['Vegetables', 'Fruits',
+            'Dairy', 'Grains', 'Bakery', 'Beverages', 'Other'] %}
+
+            <option value="{{ category }}"
+                {% if food.category == category %}selected{% endif %}>
+                {{ category }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity"
+               value="{{ food.quantity }}"
+               min="0.01" step="0.01" required>
+
+        <label>Unit</label>
+        <select name="unit" required>
+
+            {% for unit in ['kg', 'litre', 'pieces', 'packets'] %}
+
+            <option value="{{ unit }}"
+                {% if food.unit == unit %}selected{% endif %}>
+                {{ unit }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Expiry Date</label>
+        <input type="date" name="expiry_date"
+               value="{{ food.expiry_date }}" required>
+
+        <button type="submit" class="update-btn">
+            Update Food
+        </button>
+
+        <a href="/inventory" class="cancel-btn">
+            Cancel
+        </a>
+
+    </form>
+
+</section>
+
+</body>
+</html>

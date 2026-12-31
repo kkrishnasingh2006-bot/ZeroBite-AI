@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expiry Alerts | ZeroBite AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='images/zerobite.png') }}"
+         alt="ZeroBite AI" width="100">
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/inventory">Inventory</a></li>
+            <li><a href="/alerts">Expiry Alerts</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="alerts-section">
+
+    <h1>🔔 Automatic Expiry Alerts</h1>
+
+    <p>Track expiry dates and reduce unnecessary food waste.</p>
+
+    <div class="alerts-container">
+
+        {% for food in foods %}
+
+        <div class="alert-card {{ food.alert_class }}">
+
+            <h2>{{ food.name }}</h2>
+
+            <p>Category: {{ food.category }}</p>
+
+            <p>Quantity: {{ food.quantity }} {{ food.unit }}</p>
+
+            <p>Expiry Date: {{ food.expiry_date }}</p>
+
+            <strong>{{ food.message }}</strong>
+
+            <a href="{{ url_for('edit_food', id=food.id) }}"
+               class="alert-action">
+                Manage Item
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-alerts">
+            <h2>✓ No Expiry Alerts</h2>
+            <p>No inventory items are expired or expiring within 3 days.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sustainability Tracker | ZeroBite AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <img src="{{ url_for('static', filename='images/zerobite.png') }}"
+         alt="ZeroBite AI" width="100">
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/inventory">Inventory</a></li>
+            <li><a href="/alerts">Alerts</a></li>
+            <li><a href="/prediction">Prediction</a></li>
+            <li><a href="/analytics">Analytics</a></li>
+            <li><a href="/recommendations">Recommendations</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<main class="sustainability-section">
+
+    <h1>🌍 Sustainability Tracker</h1>
+
+    <p class="sustainability-subtitle">
+        Small actions. Big environmental impact.
+    </p>
+
+    <!-- Statistics -->
+
+    <div class="sustainability-stats">
+
+        <div class="sustainability-card sus-saved">
+            <span>🥗</span>
+            <h3>Food Saved</h3>
+            <h2>{{ saved }} kg</h2>
+        </div>
+
+        <div class="sustainability-card sus-wasted">
+            <span>🗑️</span>
+            <h3>Food Wasted</h3>
+            <h2>{{ wasted }} kg</h2>
+        </div>
+
+        <div class="sustainability-card sus-rate">
+            <span>🌱</span>
+            <h3>Food Recovery Rate</h3>
+            <h2>{{ recovery_rate }}%</h2>
+        </div>
+
+        <div class="sustainability-card sus-actions">
+            <span>📋</span>
+            <h3>Recorded Actions</h3>
+            <h2>{{ total_actions }}</h2>
+        </div>
+
+    </div>
+
+    <div class="sustainability-content">
+
+        <!-- Record Form -->
+
+        <div class="sustainability-form">
+
+            <h2>Record Sustainability Action</h2>
+
+            <form method="POST"
+                  action="/sustainability">
+
+                <label for="food_name">Food Name</label>
+
+                <input type="text"
+                       id="food_name"
+                       name="food_name"
+                       placeholder="Enter food name"
+                       required>
+
+                <label for="quantity">Quantity (kg)</label>
+
+                <input type="number"
+                       id="quantity"
+                       name="quantity"
+                       min="0.01"
+                       step="0.01"
+                       placeholder="Enter quantity"
+                       required>
+
+                <label for="action">Action</label>
+
+                <select id="action" name="action" required>
+
+                    <option value="Saved">Food Saved</option>
+
+                    <option value="Wasted">Food Wasted</option>
+
+                </select>
+
+                <button type="submit">
+                    Record Action
+                </button>
+
+            </form>
+
+            {% if error %}
+                <p class="sus-error">{{ error }}</p>
+            {% endif %}
+
+            <p class="sus-note">
+                Record only actual food saved from waste
+                or food actually discarded.
+                Avoid recording the same quantity twice.
+            </p>
+
+        </div>
+
+        <!-- Chart -->
+
+        <div class="sustainability-chart">
+
+            <h2>Food Recovery Progress</h2>
+
+            {% if total_actions > 0 %}
+
+            <canvas id="sustainabilityChart"
+                data-values='{{ [saved, wasted] | tojson }}'>
+            </canvas>
+
+            {% else %}
+
+                <p>No sustainability records yet.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- History -->
+
+    <div class="sustainability-history">
+
+        <h2>📋 Sustainability History</h2>
+
+        <div class="sus-table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Food Name</th>
+                        <th>Quantity</th>
+                        <th>Action</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <td>{{ record.id }}</td>
+
+                        <td>{{ record.food_name }}</td>
+
+                        <td>{{ record.quantity }} kg</td>
+
+                        <td>
+                            <span class="sus-status sus-{{ record.action | lower }}">
+                                {{ record.action }}
+                            </span>
+                        </td>
+
+                        <td>{{ record.recorded_date }}</td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">
+                            No sustainability records available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="sustainability-message">
+
+        <h2>🌱 Every Bite Matters</h2>
+
+        <p>
+            Responsible food management helps conserve
+            natural resources and reduce unnecessary waste.
+        </p>
+
+        <p>
+            Recovery statistics are based on manually
+            recorded food quantities.
+        </p>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 ZeroBite AI | Every Bite Matters</p>
+</footer>
+
+<script>
+
+    const susCanvas = document.getElementById(
+        "sustainabilityChart"
+    );
+
+    if (susCanvas && typeof Chart !== "undefined") {
+
+        new Chart(susCanvas, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+                    "Food Saved (kg)",
+                    "Food Wasted (kg)"
+                ],
+
+                datasets: [{
+
+                    data: JSON.parse(
+                        susCanvas.dataset.values
+                    ),
+
+                    backgroundColor: [
+                        "#43A047",
+                        "#EF5350"
+                    ],
+
+                    borderWidth: 2
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                plugins: {
+
+                    legend: {
+                        position: "bottom"
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

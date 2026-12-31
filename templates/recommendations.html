@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Recommendations | ZeroBite AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <img src="{{ url_for('static', filename='images/zerobite.png') }}"
+         alt="ZeroBite AI" width="100">
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/inventory">Inventory</a></li>
+            <li><a href="/alerts">Alerts</a></li>
+            <li><a href="/prediction">Prediction</a></li>
+            <li><a href="/analytics">Analytics</a></li>
+            <li><a href="/recommendations">Recommendations</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<main class="recommendation-section">
+
+    <h1>💡 Smart Recommendations</h1>
+
+    <p class="recommendation-subtitle">
+        Intelligent suggestions for better food management
+        and a sustainable future.
+    </p>
+
+    <!-- Summary Cards -->
+
+    <div class="recommendation-stats">
+
+        <div class="recommendation-stat">
+            <span>📦</span>
+            <h2>{{ total }}</h2>
+            <p>Total Items</p>
+        </div>
+
+        <div class="recommendation-stat">
+            <span>⚠️</span>
+            <h2>{{ expired }}</h2>
+            <p>Expired Items</p>
+        </div>
+
+        <div class="recommendation-stat">
+            <span>⏳</span>
+            <h2>{{ expiring }}</h2>
+            <p>Expiring Soon</p>
+        </div>
+
+        <div class="recommendation-stat">
+            <span>💡</span>
+            <h2>{{ suggestions | length }}</h2>
+            <p>Recommendations</p>
+        </div>
+
+    </div>
+
+    <h2 class="recommendation-heading">
+        Your Smart Suggestions
+    </h2>
+
+    <!-- Dynamic Recommendations -->
+
+    <div class="recommendation-grid">
+
+        {% for suggestion in suggestions %}
+
+        <div class="recommendation-card rec-{{ suggestion.type }}">
+
+            <div class="recommendation-icon">
+                {{ suggestion.icon }}
+            </div>
+
+            <h3>{{ suggestion.title }}</h3>
+
+            <p>{{ suggestion.message }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="recommendation-actions">
+
+        <h2>Take Smart Actions</h2>
+
+        <a href="/inventory" class="dashboard-btn">
+            Manage Inventory
+        </a>
+
+        <a href="/alerts" class="dashboard-btn">
+            Check Expiry Alerts
+        </a>
+
+        <a href="/prediction" class="dashboard-btn">
+            Predict Demand
+        </a>
+
+        <a href="/analytics" class="dashboard-btn">
+            View Analytics
+        </a>
+
+    </div>
+
+    <p class="recommendation-note">
+        Recommendations are generated using rule-based
+        analysis of inventory records. Recorded expiry dates
+        alone cannot determine actual food safety.
+    </p>
+
+</main>
+
+<footer>
+    <p>© 2026 ZeroBite AI | Every Bite Matters</p>
+</footer>
+
+</body>
+</html>

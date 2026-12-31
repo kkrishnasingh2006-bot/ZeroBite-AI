@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Demand Prediction | ZeroBite AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+    <img src="{{ url_for('static', filename='images/zerobite.png') }}"
+         alt="ZeroBite AI" width="100">
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/inventory">Inventory</a></li>
+            <li><a href="/alerts">Expiry Alerts</a></li>
+            <li><a href="/prediction">Prediction</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="prediction-section">
+
+    <h1>🤖 AI Demand Prediction</h1>
+
+    <p class="prediction-subtitle">
+        Forecast future food requirements using Machine Learning.
+    </p>
+
+    <div class="prediction-form">
+
+        <h2>Predict Food Demand</h2>
+
+        <form method="POST" action="/prediction">
+
+            <label for="food_name">Select Food Item</label>
+
+            <select id="food_name" name="food_name" required>
+
+                {% for food in food_names %}
+
+                <option value="{{ food }}"
+                    {% if food == food_name %}selected{% endif %}>
+                    {{ food }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label for="days">Prediction Duration</label>
+
+            <select id="days" name="days" required>
+                <option value="1">Next 1 Day</option>
+                <option value="3">Next 3 Days</option>
+                <option value="7">Next 7 Days</option>
+            </select>
+
+            <button type="submit">
+                Predict Demand
+            </button>
+
+        </form>
+
+        <p class="prediction-note">
+            Demo model trained on sample historical data.
+        </p>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+    {% if results %}
+
+    <div class="prediction-result">
+
+        <h2>Prediction Results — {{ food_name }}</h2>
+
+        <div class="prediction-grid">
+
+            {% for value in results %}
+
+            <div class="prediction-card">
+
+                <h3>Day {{ loop.index }}</h3>
+
+                <h2>{{ value }} {{ unit }}</h2>
+
+                <p>Estimated Demand</p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="prediction-chart">
+
+            <canvas id="demandChart"
+                data-history='{{ history | tojson }}'
+                data-predictions='{{ results | tojson }}'>
+            </canvas>
+
+        </div>
+
+        <p class="prediction-note">
+            Forecasts are estimates based on sample historical data.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<footer>
+    <p>© 2026 ZeroBite AI | Every Bite Matters</p>
+</footer>
+
+<script>
+
+    const canvas = document.getElementById("demandChart");
+
+    if (canvas && typeof Chart !== "undefined") {
+
+        const historicalData = JSON.parse(
+            canvas.dataset.history
+        );
+
+        const predictedData = JSON.parse(
+            canvas.dataset.predictions
+        );
+
+        const totalDays =
+            historicalData.length + predictedData.length;
+
+        const labels = Array.from(
+            { length: totalDays },
+            (_, i) => "Day " + (i + 1)
+        );
+
+        const actualValues = historicalData.concat(
+            Array(predictedData.length).fill(null)
+        );
+
+        const forecastValues = Array(
+            historicalData.length - 1
+        ).fill(null).concat(
+            [historicalData[historicalData.length - 1]],
+            predictedData
+        );
+
+        new Chart(canvas, {
+
+            type: "line",
+
+            data: {
+
+                labels: labels,
+
+                datasets: [
+
+                    {
+                        label: "Historical Demand",
+                        data: actualValues,
+                        borderColor: "#2E7D32",
+                        backgroundColor: "#A5D6A7",
+                        borderWidth: 3,
+                        tension: 0.3
+                    },
+
+                    {
+                        label: "Predicted Demand",
+                        data: forecastValues,
+                        borderColor: "#F57C00",
+                        backgroundColor: "#FFCC80",
+                        borderWidth: 3,
+                        borderDash: [5, 5],
+                        tension: 0.3
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

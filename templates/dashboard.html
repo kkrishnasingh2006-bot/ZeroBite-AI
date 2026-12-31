@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ZeroBite AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <img src="{{ url_for('static', filename='images/zerobite.png') }}"
+         alt="ZeroBite AI" width="100">
+
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/inventory">Inventory</a></li>
+            <li><a href="/alerts">Expiry Alerts</a></li>
+            <li><a href="/#about">About</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<main class="zb-dashboard">
+
+    <div class="dashboard-welcome">
+
+        <h1>Welcome to ZeroBite AI Dashboard</h1>
+
+        <p>
+            Monitor your food inventory, track expiry dates
+            and reduce unnecessary food waste.
+        </p>
+
+    </div>
+
+
+    <!-- ================= STATISTICS ================= -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card total-card">
+            <div class="stat-icon">📦</div>
+            <h3>Total Food Items</h3>
+            <h2>{{ total_items | default(0) }}</h2>
+            <p>Items in inventory</p>
+        </div>
+
+        <div class="stat-card fresh-card">
+            <div class="stat-icon">🥬</div>
+            <h3>Fresh Items</h3>
+            <h2>{{ fresh_items | default(0) }}</h2>
+            <p>Expiry more than 3 days away</p>
+        </div>
+
+        <div class="stat-card expiring-card">
+            <div class="stat-icon">⚠️</div>
+            <h3>Expiring Soon</h3>
+            <h2>{{ expiring_items | default(0) }}</h2>
+            <p>Expiring within 3 days</p>
+        </div>
+
+        <div class="stat-card expired-card">
+            <div class="stat-icon">🔴</div>
+            <h3>Expired Items</h3>
+            <h2>{{ expired_items | default(0) }}</h2>
+            <p>Expiry date passed</p>
+        </div>
+
+    </div>
+
+
+    <!-- ================= QUICK ACTIONS ================= -->
+
+    <h2 class="dashboard-heading">Smart Management Tools</h2>
+
+    <div class="tools-grid">
+
+        <!-- Food Inventory -->
+
+        <div class="tool-card">
+
+            <div class="tool-icon">📋</div>
+
+            <h3>Food Inventory</h3>
+
+            <p>
+                Add, edit, delete and manage your
+                food inventory efficiently.
+            </p>
+
+            <a href="{{ url_for('inventory') }}"
+               class="dashboard-btn">
+                Manage Inventory →
+            </a>
+
+        </div>
+
+
+        <!-- Expiry Alerts -->
+
+        <div class="tool-card">
+
+            <div class="tool-icon">🔔</div>
+
+            <h3>Automatic Expiry Alerts</h3>
+
+            <p>
+                Identify expired and soon-to-expire
+                food items automatically.
+            </p>
+
+            <a href="{{ url_for('alerts') }}"
+               class="dashboard-btn">
+                View Alerts →
+            </a>
+
+        </div>
+
+
+        <!-- AI Demand Prediction -->
+
+        <div class="tool-card">
+
+            <div class="tool-icon">🤖</div>
+
+            <h3>AI Demand Prediction</h3>
+
+            <p>
+                Predict future food requirements
+                using machine learning.
+            </p>
+
+          <a href="{{ url_for('prediction') }}"
+   class="dashboard-btn">
+    Predict Demand →
+</a>
+
+        </div>
+
+
+        <!-- Waste Analytics -->
+
+        <div class="tool-card">
+
+            <div class="tool-icon">📊</div>
+
+            <h3>Waste Analytics</h3>
+
+            <p>
+                Analyze food waste patterns
+                through interactive reports.
+            </p>
+
+           <a href="{{ url_for('analytics') }}"
+   class="dashboard-btn">
+    View Analytics →
+</a>
+
+        </div>
+
+
+        <!-- Smart Recommendations -->
+
+        <div class="tool-card">
+
+            <div class="tool-icon">💡</div>
+
+            <h3>Smart Recommendations</h3>
+
+            <p>
+                Receive intelligent suggestions
+                to improve food management.
+            </p>
+
+           <a href="{{ url_for('recommendations') }}"
+   class="dashboard-btn">
+    View Recommendations →
+</a>
+
+        </div>
+
+
+        <!-- Sustainability -->
+
+        <div class="tool-card">
+
+    <div class="tool-icon">🌍</div>
+
+    <h3>Sustainability Tracker</h3>
+
+    <p>
+        Track your contribution towards reducing food waste.
+    </p>
+
+    <a href="{{ url_for('sustainability') }}"
+       class="dashboard-btn">
+        Track Sustainability →
+    </a>
+
+</div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>© 2026 ZeroBite AI | Every Bite Matters</p>
+
+</footer>
+
+</body>
+</html>
